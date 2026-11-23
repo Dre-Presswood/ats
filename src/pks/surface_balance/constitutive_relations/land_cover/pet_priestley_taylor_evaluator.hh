@@ -74,20 +74,23 @@ double groundHeatFlux(double temp_ground, double temp_air);
 double vaporPressureSlope(double temp_air);
 
 //
-// PRMS-IV eqn 1-57, calculates the psychrometric constant in [KPa C^-1] as a
-// function of an elevation (lapse rate fixed) and a latent heat of
-// vaporization in [cal gm^-1].
+// PRMS-IV eqn 1-57, calculates the psychrometric constant as a function of an
+// elevation (lapse rate fixed) and a latent heat of vaporization [J kg^-1].
+// Note the coefficient 1.6286 = c_p / epsilon requires latent heat in
+// [kJ kg^-1], not [cal g^-1] as printed in the PRMS-IV manual.
 //
 double psychrometricConstant(double lh_vap, double evel);
 
 //
-// PRMS-IV eqn 1-51, calculates the latent heat of vaporization [cal g^-1] as a
-// function of the daily averaged air temperature [K] for liquid water
+// PRMS-IV eqn 1-51, calculates the latent heat of vaporization [J kg^-1] as a
+// function of the daily averaged air temperature [K] for liquid water.  Note
+// the relation 597.3 - 0.5653 T [cal g^-1] takes T in degrees C, not F as
+// printed in the PRMS-IV manual.
 //
 double latentHeatVaporization_water(double temp_air);
 
 //
-// PRMS-IV eqn 1-51, calculates the latent heat of vaporization [cal g^-1] as a
+// PRMS-IV eqn 1-51, calculates the latent heat of vaporization [J kg^-1] as a
 // function of the daily averaged air temperature [K] for snow -- note this is
 // currently the same as the water value, but should get modified for snow!
 //

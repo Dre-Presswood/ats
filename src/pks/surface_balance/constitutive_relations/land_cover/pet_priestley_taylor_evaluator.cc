@@ -23,8 +23,8 @@ namespace PriestleyTaylor {
 double
 latentHeatVaporization_water(double temp_air)
 {
-  double temp_f = 1.8 * (temp_air - 273.15) + 32; // F
-  double lh_vap_calg = 597.3 - (0.5653 * temp_f); // cal/g
+  double temp_c = temp_air - 273.15;              // C
+  double lh_vap_calg = 597.3 - (0.5653 * temp_c); // cal/g
   return lh_vap_calg * 4.184 * 1000;              // J/kg
 }
 
@@ -39,8 +39,8 @@ double
 psychrometricConstant(double lh_vap, double elev)
 {
   double elev_ft = elev * 3.281;              // ft
-  double lh_vap_calg = lh_vap / 1000 / 4.184; // cal/g
-  double psy_kpaC = 1.6286 * (101.3 - (0.003215 * elev_ft)) / lh_vap_calg;
+  double lh_vap_kJkg = lh_vap / 1000; // kJ/kg, as required by 1.6286 = c_p / epsilon
+  double psy_kpaC = 1.6286 * (101.3 - (0.003215 * elev_ft)) / lh_vap_kJkg;
   // Kpa/C
   return psy_kpaC * 1000; // Pa/C
 }
